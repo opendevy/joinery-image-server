@@ -1,0 +1,27 @@
+version: '3.3'
+
+x-baseService: &baseService
+  networks:
+    - door-image-network
+  restart: always
+
+services:
+  door-image:
+    <<: *baseService
+    container_name: door-image
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=development
+    env_file:
+      - .env
+    ports:
+      - ${PORT}:${PORT}
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: npm run start
+
+networks:
+  door-image-network:
