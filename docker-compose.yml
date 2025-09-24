@@ -21,6 +21,7 @@ services:
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
+      - ./public:/usr/src/app/public
     command: npm run start
 
 networks:
